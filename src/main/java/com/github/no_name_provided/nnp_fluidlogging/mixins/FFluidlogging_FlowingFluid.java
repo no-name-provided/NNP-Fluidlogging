@@ -122,7 +122,7 @@ abstract class FFluidlogging_FlowingFluid extends Fluid {
         BlockStateFluidLevelLimits levelLimits = blockState.getBlock().builtInRegistryHolder().getData(BLOCKSTATE_FLUID_LEVEL_LIMITS);
         if (levelLimits != null && fluidstate.getAmount() < levelLimits.getMinLevel(blockState, fluidstate.getFluidType())) {
             // If the level is too low, we prevent flow the same way vanilla does - by returning the empty fluid.
-            // Consider moving this into #getNewFluid, to augment the vanilla check
+            // Consider moving this into #getNewLiquid, to augment the vanilla check
             fluidstate = Fluids.EMPTY.defaultFluidState();
         } else if (levelLimits != null && fluidstate.getAmount() > levelLimits.getMaxLevel(blockState, fluidstate.getFluidType())) {
             // Makes sure the level isn't too high

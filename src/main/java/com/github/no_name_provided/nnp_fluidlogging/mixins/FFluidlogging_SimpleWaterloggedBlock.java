@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
@@ -158,13 +159,15 @@ public interface FFluidlogging_SimpleWaterloggedBlock {
                         // Strangely, this is the one place where setting the blocks dirty actually had an effect on rendering
                         ClientClassWrappers.setDirtyFromSharedCode(level, pos, state.setValue(WATERLOGGED, true), state.setValue(WATERLOGGED, false));
                     }
+                    level.setBlock(pos, state.setValue(WATERLOGGED, true), Block.UPDATE_ALL);
+//                    if (level instanceof Level realLevel) {
+//                        realLevel.updateNeighborsAt(pos, state.getBlock());
+//                    }
                     chunk.setUnsaved(true);
                     // Handle the rest
                 } else {
                     fluidStates.put(iPos, fluidState);
-                    if (!level.isClientSide() && !(level instanceof WorldGenRegion)) {
-                        safeSyncChunkAttachment(chunk, FLUID_STATES);
-                    }
+                    safeSyncChunkAttachment(chunk, FLUID_STATES);
                     int lightLevel = fluidState.getFluidType().getLightLevel(fluidState, level, pos);
                     int oldLightLevel = lightLevel;
                     if (lManagerExists) {
@@ -185,7 +188,11 @@ public interface FFluidlogging_SimpleWaterloggedBlock {
                     chunk.setUnsaved(true);
                 }
                 // If these run on the client, they'll trigger before the attachment syncs
-                level.setBlock(iPos, state.setValue(WATERLOGGED, !fluidState.isEmpty()), Block.UPDATE_ALL);
+                if (state.getValue(WATERLOGGED) != fluidState.isEmpty()) {
+                    level.setBlock(iPos, state.setValue(WATERLOGGED, !fluidState.isEmpty()), Block.UPDATE_ALL);
+                } else if (level instanceof Level realLevel) {
+                    realLevel.updateNeighborsAt(pos, state.getBlock());
+                }
                 level.scheduleTick(iPos, fluidState.getType(), fluidState.getType().getTickDelay(level));
                 // Force a chunk update, if there otherwise wouldn't be one
                 if (ServerConfig.forceChunkUpdates) {
@@ -215,8 +222,12 @@ public interface FFluidlogging_SimpleWaterloggedBlock {
      */
     @Inject(method = "pickupBlock(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/item/ItemStack;",
             at = @At("RETURN"), cancellable = true)
-    private void nnp_f_fluidlogging_pickupBlock(Player player, LevelAccessor level, BlockPos pos, BlockState
-            state, CallbackInfoReturnable<ItemStack> cir) {
+    private void nnp_f_fluidlogging_pickupBlock(
+            Player player,
+            LevelAccessor level,
+            BlockPos pos,
+            BlockState state,
+            CallbackInfoReturnable<ItemStack> cir) {
         // Setting the waterlogged property to false is handled by the vanilla method we're injecting after
         BlockPos iPos = pos.immutable();
         ChunkAccess chunk = level.getChunk(iPos);
@@ -233,6 +244,12 @@ public interface FFluidlogging_SimpleWaterloggedBlock {
         // is hit, so we need to look at side effects (the vanilla return value)
         if (cir.getReturnValue().is(Items.WATER_BUCKET) && fluidState.isEmpty()) {
             
+            // Experimental
+            if (level instanceof Level realLevel) {
+                realLevel.updateNeighborsAt(iPos, state.getBlock());
+            }
+            //
+            
             cir.cancel();
             // Only matches source blocks (flowing blocks are a different class)
         } else if (fluidState.is(Fluids.LAVA)) {
@@ -241,6 +258,13 @@ public interface FFluidlogging_SimpleWaterloggedBlock {
             if (lManagerExists) {
                 lManager.removeLightAt(iPos);
             }
+            
+            // Experimental
+            if (level instanceof Level realLevel) {
+                realLevel.updateNeighborsAt(iPos, state.getBlock());
+            }
+            //
+            
             chunk.setUnsaved(true);
             
             // Lava has a weird, limited type implementation, so we don't trust it
@@ -251,6 +275,13 @@ public interface FFluidlogging_SimpleWaterloggedBlock {
             if (lManagerExists) {
                 lManager.setLightAt(iPos, fluidState.getFluidType().getLightLevel(fluidState, level, iPos));
             }
+            
+            // Experimental
+            if (level instanceof Level realLevel) {
+                realLevel.updateNeighborsAt(iPos, state.getBlock());
+            }
+            //
+            
             chunk.setUnsaved(true);
             
             // TODO: test with partial fluid implementations (no flowing, bucket, etc.)
@@ -261,6 +292,13 @@ public interface FFluidlogging_SimpleWaterloggedBlock {
             if (lManagerExists) {
                 lManager.removeLightAt(iPos);
             }
+            
+            // Experimental
+            if (level instanceof Level realLevel) {
+                realLevel.updateNeighborsAt(iPos, state.getBlock());
+            }
+            //
+            
             chunk.setUnsaved(true);
             
             cir.setReturnValue(ItemStack.EMPTY);

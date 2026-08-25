@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -94,10 +93,12 @@ abstract class FFluidlogging_BlockBehavior {
                         oldLightLevel = lManager.getLightAt(pos);
                         lManager.setLightAt(pos, oldState.getFluidState().getFluidType().getLightLevel(oldState.getFluidState(), level, pos));
                     }
-                    if (!level.isClientSide()) {
-                        // This must come last, otherwise the incorrect FluidState will be used for the block updates
-                        level.setBlock(pos, newState.setValue(BlockStateProperties.WATERLOGGED, true), Block.UPDATE_ALL);
-                    }
+                    // Only executes on server, so no sidedness check is necessary
+                    // This must come last, otherwise the incorrect FluidState will be used for the block updates
+//                    for (Direction direction : Direction.values()) {
+                        level.updateNeighborsAt(pos, newState.getBlock());
+//                    }
+//                    level.setBlock(pos, newState.setValue(BlockStateProperties.WATERLOGGED, !oldState.getFluidState().isEmpty()), Block.UPDATE_ALL);
                     chunk.setUnsaved(true);
                     if (ServerConfig.forceChunkUpdates) {
                         if (level instanceof ServerLevel sLevel && chunk instanceof LevelChunk lChunk) {
