@@ -38,7 +38,8 @@ public interface FFluidlogging_IBlockExtension {
             AuxiliaryLightManager lManager = getter.getAuxLightManager(pos);
             if (lManager != null && (state.getBlock() instanceof SimpleWaterloggedBlock)) {
                 
-                return lManager.getLightAt(pos);
+                // We need to check the original value here, in case the BlockState glows (eg, lanterns)
+                return Math.max(lManager.getLightAt(pos), original);
             }
         }
         
