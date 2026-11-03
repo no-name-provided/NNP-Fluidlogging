@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=east,mirror=front_back": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=east,mirror=left_right": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=east,mirror=none": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=north,mirror=front_back": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=north,mirror=left_right": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=north,mirror=none": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=south,mirror=front_back": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=south,mirror=left_right": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=south,mirror=none": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=west,mirror=front_back": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=west,mirror=left_right": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    },
+    "facing=west,mirror=none": {
+      "model": "nnp_fluidlogging:block/fluid_saver"
+    }
+  }
+}

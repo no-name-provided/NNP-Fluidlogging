@@ -17,6 +17,7 @@
     "compatibility.sodium.FFluidlogging_DefaultFluidRenderer",
     "compatibility.sodium.FFluidlogging_LevelChunk",
     "compatibility.sodium.FFluidlogging_LevelSlice",
+    "fluid_saver.FFluidlogging_StructureTemplate",
     "update_shape_fixes.FFluidlogging_AmethystClusterBlock",
     "update_shape_fixes.FFluidlogging_BarrierBlock",
     "update_shape_fixes.FFluidlogging_BaseCoralPlantTypeBlock",

@@ -1,8 +1,11 @@
 package com.github.no_name_provided.nnp_fluidlogging;
 
 import com.github.no_name_provided.nnp_fluidlogging.common.attachments.FAttachments;
+import com.github.no_name_provided.nnp_fluidlogging.common.block_entities.FBlockEntities;
+import com.github.no_name_provided.nnp_fluidlogging.common.blocks.FBlocks;
 import com.github.no_name_provided.nnp_fluidlogging.common.config.ServerConfig;
 import com.github.no_name_provided.nnp_fluidlogging.common.data_maps.entries.FluidLevelCallbacks;
+import com.github.no_name_provided.nnp_fluidlogging.common.items.FItems;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -25,6 +28,9 @@ public class NNP_Fluidlogging {
         // Add all our deferred registries to the mod registration queue
         FAttachments.register(modEventBus);
         FluidLevelCallbacks.register(modEventBus);
+        FBlocks.register(modEventBus);
+        FBlockEntities.register(modEventBus);
+        FItems.register(modEventBus);
         // Register our configs.
         // The file itself is registered on both sides
         modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);

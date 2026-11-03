@@ -1,5 +1,4 @@
 {
-
   "nnp_fluidlogging.configuration.nnp_fluidlogging": "Configure",
   "nnp_fluidlogging.configuration.section.nnp.fluidlogging.server.toml.title": "NNP FlC Server Config",
   "nnp_fluidlogging.configuration.fluid_blacklist": "Blacklisted Fluids",
@@ -19,5 +18,6 @@
   "nnp_fluidlogging.configuration.flowing_fluids_log.button": "Toggle",
   "nnp_fluidlogging.configuration.force_chunk_updates": "Force Chunk Updates",
   "nnp_fluidlogging.configuration.force_chunk_updates.tooltip": "Resolves update/sync issues, but may reduce stability.",
-  "nnp_fluidlogging.configuration.force_chunk_updates.button": "Toggle"
+  "nnp_fluidlogging.configuration.force_chunk_updates.button": "Toggle",
+  "block.nnp_fluidlogging.fluid_saver": "Fluid Saver"
 }
